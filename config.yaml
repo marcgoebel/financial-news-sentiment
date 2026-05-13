@@ -1,0 +1,33 @@
+news:
+  feeds:
+    - name: "Yahoo Finance"
+      url: "https://finance.yahoo.com/news/rssindex"
+    - name: "Reuters Business"
+      url: "https://www.reutersagency.com/feed/?taxonomy=best-sectors&post_type=best"
+    - name: "MarketWatch"
+      url: "https://feeds.marketwatch.com/marketwatch/topstories/"
+  max_articles: 50
+  delay_between_requests: 1.5
+
+models:
+  tfidf:
+    enabled: true
+    max_features: 5000
+    ngram_range: [1, 2]
+    min_df: 2
+  xgboost:
+    enabled: true
+    max_depth: 6
+    n_estimators: 200
+    learning_rate: 0.1
+  finbert:
+    enabled: true
+    model_name: "ProsusAI/finbert"
+
+export:
+  format: "csv"
+  output_dir: "output"
+
+logging:
+  log_dir: "logs"
+  level: "INFO"
